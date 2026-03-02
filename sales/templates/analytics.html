@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm">
+        <h6>Total Sales</h6>
+        <h3>₹ {{ total_sales }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm">
+        <h6>Total Items</h6>
+        <h3>{{ total_items }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm">
+        <h6>Average Sale</h6>
+        <h3>₹ {{ average_sale }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 shadow-sm">
+        <h6>Best Product</h6>
+        <h3>{{ best_product }}</h3>
+      </div>
+    </div>
+
+  </div>
+<div class="card p-4 mb-4">
+
+    <h5 class="fw-bold mb-3">
+         Smart Insights
+    </h5>
+
+    <ul class="list-group list-group-flush">
+
+        {% for insight in insights %}
+            <li class="list-group-item">
+                {{ insight }}
+            </li>
+        {% empty %}
+            <li class="list-group-item text-muted">
+                No insights available.
+            </li>
+        {% endfor %}
+
+    </ul>
+
+</div>
+ 
+  <div class="row g-3">
+
+    <div class="col-md-8">
+      <div class="card p-3 shadow-sm">
+        <h5>Sales Trend</h5>
+        <canvas id="salesChart"></canvas>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card p-3 shadow-sm">
+        <h5>Category Distribution</h5>
+        <canvas id="pieChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+new Chart(document.getElementById('salesChart'), {
+    type: 'line',
+    data: {
+        labels: {{ chart_labels|safe }},
+        datasets: [{
+            label: 'Sales',
+            data: {{ chart_data|safe }},
+            tension: 0.4,
+            borderWidth: 3,
+            fill: true
+        }]
+    },
+    options: {
+        plugins: { legend: { display:false } }
+    }
+});
+
+new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+        labels: {{ category_labels|safe }},
+        datasets: [{
+            data: {{ category_values|safe }}
+        }]
+    }
+});
+</script>
+
+{% endblock %}

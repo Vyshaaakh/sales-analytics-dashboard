@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4 fw-bold">Add Sale</h2>
+
+    <div class="form-card">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Product Name</label>
+                {{ form.product_name }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                {{ form.category }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                {{ form.quantity }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                {{ form.price }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Date</label>
+                {{ form.date }}
+            </div>
+
+            <button type="submit" class="btn btn-primary px-4">
+                Save Sale
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+
+.form-card{
+    background:white;
+    border-radius:14px;
+    padding:30px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    max-width:600px;
+}
+
+.form-label{
+    font-weight:600;
+    color:#334155;
+}
+
+/* Django form input styling */
+input, select{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus, select:focus{
+    border-color:#3b82f6;
+    box-shadow:0 0 0 3px rgba(59,130,246,0.15);
+}
+
+</style>
+
+{% endblock %}

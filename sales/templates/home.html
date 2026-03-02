@@ -1,0 +1,267 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero-section mb-5">
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+            <h1 class="hero-title">
+                Smart Sales Analytics Platform
+            </h1>
+
+            <p class="hero-subtitle mt-3">
+                Track revenue, monitor product performance, and make
+                data-driven decisions with a modern analytics dashboard.
+            </p>
+
+            <a href="{% url 'add_sale' %}" class="btn btn-light btn-lg me-2 mt-3 fw-semibold">
+                <i class="bi bi-plus-circle"></i> Start Tracking
+            </a>
+
+            <a href="{% url 'analytics' %}" class="btn btn-outline-light btn-lg mt-3">
+                <i class="bi bi-bar-chart"></i> View Dashboard
+            </a>
+        </div>
+
+        <div class="col-md-6 text-center">
+            <img src="{% static 'images/hero.png' %}"
+                 class="img-fluid hero-image">
+        </div>
+
+    </div>
+</section>
+
+
+<section class="mb-5">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="bi bi-graph-up-arrow feature-icon"></i>
+                <h5>Advanced Analytics</h5>
+                <p>
+                    Interactive charts and insights to understand
+                    sales performance clearly.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="bi bi-currency-rupee feature-icon"></i>
+                <h5>Revenue Monitoring</h5>
+                <p>
+                    Track revenue, average sales and top-performing
+                    products in real time.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="bi bi-box-seam feature-icon"></i>
+                <h5>Product Insights</h5>
+                <p>
+                    Identify trends, best sellers, and category growth
+                    using smart analytics.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="mb-5">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h6>Total Revenue</h6>
+                <h2>
+                    ₹ <span class="counter"
+                            data-target="{{ total_sales|default:'0' }}">
+                        0
+                    </span>
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h6>Total Items Sold</h6>
+                <h2>
+                    <span class="counter"
+                          data-target="{{ total_items|default:'0' }}">
+                        0
+                    </span>
+                </h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h6>Products Managed</h6>
+                <h2>
+                    <span class="counter"
+                          data-target="{{ sales_count|default:'0' }}">
+                        0
+                    </span>
+                </h2>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="showcase-section mb-5">
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80"
+                 class="img-fluid showcase-image">
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="section-title">Visualize Business Growth</h2>
+            <p class="section-text mt-3">
+                Get clear insights into revenue trends, product performance,
+                and category-wise growth with an enterprise-style dashboard.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<section class="cta-section text-center">
+    <h2>Ready to Scale Your Sales?</h2>
+    <p class="mt-2">
+        Start tracking performance and making smarter decisions today.
+    </p>
+
+    <a href="{% url 'add_sale' %}" class="btn btn-primary btn-lg mt-3">
+        Get Started
+    </a>
+</section>
+
+
+<style>
+.hero-section{
+    background: linear-gradient(135deg,#0f172a,#2f8edb);
+    padding:60px;
+    border-radius:14px;
+    color:white;
+}
+
+.hero-title{
+    font-size:46px;
+    font-weight:700;
+}
+
+.hero-image{
+    border-radius:12px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation: floatImage 4s ease-in-out infinite;
+}
+
+.feature-card{
+    background:rgba(255,255,255,0.95);
+    border-radius:12px;
+    padding:30px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+.feature-card:hover{ transform:translateY(-6px); }
+
+.feature-icon{
+    font-size:28px;
+    color:#2f8edb;
+}
+
+.stat-card{
+    background:white;
+    border-radius:12px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 6px 16px rgba(0,0,0,0.08);
+}
+.stat-card h2{
+    color:#2f8edb;
+    font-weight:700;
+}
+
+.showcase-section,
+.cta-section{
+    background:white;
+    border-radius:12px;
+    padding:40px;
+    box-shadow:0 6px 16px rgba(0,0,0,0.06);
+}
+
+@keyframes floatImage{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0);}
+}
+
+/* DARK MODE */
+body.dark-mode .feature-card,
+body.dark-mode .stat-card,
+body.dark-mode .showcase-section,
+body.dark-mode .cta-section{
+    background:#1e1e1e;
+    color:white;
+}
+</style>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const counters = document.querySelectorAll(".counter");
+
+    const animateCounter = (counter) => {
+
+        const target = parseInt(counter.dataset.target) || 0;
+        let count = 0;
+        const speed = 120;
+
+        const updateCounter = () => {
+            const increment = Math.ceil(target / speed);
+
+            if (count < target) {
+                count += increment;
+                counter.innerText = count.toLocaleString();
+                requestAnimationFrame(updateCounter);
+            } else {
+                counter.innerText = target.toLocaleString();
+            }
+        };
+
+        updateCounter();
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.6
+    });
+
+    counters.forEach(counter => {
+        observer.observe(counter);
+    });
+
+});
+</script>
+
+
+{% endblock %}
